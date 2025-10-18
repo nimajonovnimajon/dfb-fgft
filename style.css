@@ -1,0 +1,115 @@
+/* Umumiy o'yin konteyneri */
+body {
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #202020;
+}
+
+/* O'yin konteyneri */
+#gameContainer {
+  position: relative;
+  width: 800px;
+  height: 500px;
+}
+
+/* O'yin maydoni */
+canvas {
+  background-color: #2e8b57;
+  border: 5px solid #ffffff;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.7);
+  border-radius: 8px;
+}
+
+/* Natija ko'rsatuvchi panel */
+#scoreBoard {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2rem;
+  font-weight: bold;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* GOAL yozuvi */
+#goalMessage {
+  position: absolute;
+  font-size: 3rem;
+  font-weight: bold;
+  color: yellow;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.8);
+  display: none;
+  animation: flashGoal 1s ease-out forwards;
+}
+
+/* GOAL xabarining animatsiyasi */
+@keyframes flashGoal {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+}
+
+/* Futbolchilarni ko'rsatish uchun default effekt */
+.player {
+  border-radius: 50%;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+}
+
+/* Futbolchilarni ko'rsatish uchun umumiy xususiyatlar */
+.player1 {
+  background-color: blue;
+  position: absolute;
+  width: 50px;
+  height: 70px;
+}
+
+.player2 {
+  background-color: red;
+  position: absolute;
+  width: 50px;
+  height: 70px;
+}
+
+/* To'p */
+#ball {
+  background-color: white;
+  position: absolute;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+}
+
+/* Xususiy animatsiyalar */
+@keyframes bounce {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+#ball {
+  animation: bounce 0.5s infinite;
+}
